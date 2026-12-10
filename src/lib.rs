@@ -968,7 +968,7 @@ mod test {
 
         assert_eq!(range.len(), file_size);
 
-        let mut reader = ZipFileReader::with_tokio(tokio::io::BufReader::with_capacity(0, range))
+        let mut reader = ZipFileReader::with_tokio(tokio::io::BufReader::with_capacity(1, range))
             .await
             .unwrap();
 
