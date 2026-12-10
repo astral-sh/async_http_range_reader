@@ -25,7 +25,7 @@ impl StaticDirectoryServer {
         let service = get_service(ServeDir::new(path));
 
         // Create a router that will serve the static files
-        let app = axum::Router::new().nest_service("/", service);
+        let app = axum::Router::new().fallback_service(service);
 
         // Construct the server that will listen on localhost but with a *random port*. The random
         // port is very important because it enables creating multiple instances at the same time.
